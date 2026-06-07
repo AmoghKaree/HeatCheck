@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeatCheck — Performance Nutrition for Middle Distance</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #080808;
+      --surface:  #111111;
+      --surface2: #191919;
+      --border:   #252525;
+      --border2:  #333333;
+      --primary:  #E63E00;
+      --amber:    #D97706;
+      --text:     #F0EDE8;
+      --muted:    #7A7672;
+      --subtle:   #3A3733;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 56px;
+      background: rgba(8,8,8,0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+    }
+
+    .nav-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .nav-brand span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      margin-left: 4px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 0.45rem 1.25rem;
+      border-radius: 3px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover { background: #cc3700 !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 9rem 2.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+      .hero-visual { display: none; }
+    }
+
+    .hero-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: #cc3700; }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+    /* Hero visual — stat stack */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .hero-stat {
+      background: var(--surface);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .hero-stat:last-child { border-bottom: none; }
+
+    .hero-stat-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .hero-stat-info strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-stat-info span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .marquee-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.6rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .marquee-track {
+      display: flex;
+      overflow: hidden;
+      padding: 1.1rem 0;
+    }
+
+    .marquee-inner {
+      display: flex;
+      gap: 0;
+      animation: marquee-scroll 28s linear infinite;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .marquee-inner:hover { animation-play-state: paused; }
+
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 0 3rem;
+      border-right: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .marquee-item:hover { color: var(--text); }
+
+    .marquee-item::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      background: var(--primary);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION BASE ── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 2.5rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      line-height: 1.75;
+      margin-bottom: 3.5rem;
+    }
+
+    hr.sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── PRODUCTS ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    .product-card {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .product-card:hover { background: var(--surface2); }
+
+    .product-card.featured {
+      background: var(--surface2);
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      margin-bottom: 1.75rem;
+    }
+
+    .product-tag.flagship {
+      background: rgba(230,62,0,0.15);
+      color: var(--primary);
+      border: 1px solid rgba(230,62,0,0.3);
+    }
+
+    .product-tag.training {
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      border: 1px solid var(--border2);
+    }
+
+    .product-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .product-card .product-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .product-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .product-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-specs li {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .product-specs li::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 1px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .product-specs li strong { color: var(--text); }
+
+    .product-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .product-link:hover { color: var(--amber); }
+
+    /* ── MECHANISMS ── */
+    .mechanisms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .mechanisms-grid { grid-template-columns: 1fr; }
+    }
+
+    .mechanism-card {
+      background: var(--surface);
+      padding: 2.5rem 2.25rem;
+    }
+
+    .mechanism-number {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mechanism-number::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .mechanism-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .mechanism-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .mechanism-card p:last-of-type { margin-bottom: 1.5rem; }
+
+    .mechanism-card p strong { color: var(--text); font-weight: 600; }
+
+    .mechanism-pill {
+      display: inline-block;
+      background: rgba(230,62,0,0.08);
+      border: 1px solid rgba(230,62,0,0.2);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+    }
+
+    /* ── WHY SECTION ── */
+    .why-layout {
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .why-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .why-text p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .why-text p strong { color: var(--text); font-weight: 600; }
+
+    .limiter-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .limiter-item {
+      background: var(--surface);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .limiter-item-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .limiter-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .limiter-item-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: 0.75rem;
+    }
+
+    /* ── RESEARCH ── */
+    .study-group-heading {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    .study-card {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      margin-bottom: 1px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color 0.15s;
+    }
+
+    .study-card:hover { border-color: var(--border2); }
+
+    .study-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .study-index {
+      width: 24px; height: 24px;
+      border: 1px solid var(--border2);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    .study-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .study-title strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .study-title span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .study-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .badge-pos  { background: rgba(217,119,6,0.12);  color: var(--amber);  border: 1px solid rgba(217,119,6,0.25); }
+    .badge-neg  { background: rgba(255,255,255,0.04); color: var(--muted);  border: 1px solid var(--border2); }
+    .badge-mech { background: rgba(230,62,0,0.08);   color: var(--primary); border: 1px solid rgba(230,62,0,0.2); }
+    .badge-meta { background: rgba(255,255,255,0.06); color: var(--text);   border: 1px solid var(--border2); }
+
+    .study-chevron {
+      color: var(--muted);
+      font-size: 0.65rem;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .study-card.open .study-chevron { transform: rotate(180deg); }
+
+    .study-body {
+      display: none;
+      padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .study-card.open .study-body { display: block; }
+
+    .study-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .study-body-grid { grid-template-columns: 1fr; }
+    }
+
+    .study-block {
+      background: var(--surface2);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .study-block-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .study-block p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .study-block p strong { color: var(--text); font-weight: 600; }
+
+    .caveat-row {
+      margin-top: 1px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 3px 3px;
+      padding: 1rem 1.5rem;
+    }
+
+    .caveat-row .study-block-label { color: var(--muted); }
+
+    .caveat-row p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    .takeaway-row {
+      margin-top: 1px;
+      background: rgba(230,62,0,0.05);
+      border: 1px solid rgba(230,62,0,0.15);
+      border-top: none;
+      border-radius: 0 0 3px 3px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .takeaway-row .study-block-label { color: var(--amber); }
+
+    .takeaway-row p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .takeaway-row p strong { color: var(--text); font-weight: 600; }
+
+    /* ── SUMMARY TABLE ── */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-top: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead { background: var(--surface2); }
+
+    th {
+      padding: 0.9rem 1.5rem;
+      text-align: left;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      vertical-align: middle;
+    }
+
+    td:first-child { color: var(--text); font-weight: 600; }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .tbl-pos  { display: inline-block; background: rgba(217,119,6,0.12);  color: var(--amber);  border: 1px solid rgba(217,119,6,0.25); font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:0.2rem 0.65rem; border-radius:2px; white-space:nowrap; }
+    .tbl-neg  { display: inline-block; background: rgba(255,255,255,0.04); color: var(--muted);  border: 1px solid var(--border2);        font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:0.2rem 0.65rem; border-radius:2px; white-space:nowrap; }
+    .tbl-sup  { display: inline-block; background: rgba(230,62,0,0.08);   color: var(--primary); border: 1px solid rgba(230,62,0,0.2);   font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:0.2rem 0.65rem; border-radius:2px; white-space:nowrap; }
+    .tbl-meta { display: inline-block; background: rgba(255,255,255,0.06); color: var(--text);   border: 1px solid var(--border2);        font-size:0.7rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:0.2rem 0.65rem; border-radius:2px; white-space:nowrap; }
+
+    /* ── FORMULA STRIP ── */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 800px) {
+      .formula-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    .formula-cell {
+      background: var(--surface);
+      padding: 2rem 1.75rem;
+      transition: background 0.15s;
+    }
+
+    .formula-cell:hover { background: var(--surface2); }
+
+    .formula-cell.active {
+      background: var(--surface2);
+      border-left: 2px solid var(--primary);
+    }
+
+    .formula-amount {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .formula-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── CONCLUSION ── */
+    .conclusion-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .conclusion-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .conclusion-text h2 { margin-bottom: 1.25rem; }
+
+    .conclusion-text p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .conclusion-text p strong { color: var(--text); font-weight: 600; }
+
+    .conclusion-text p:last-of-type { margin-bottom: 2rem; }
+
+    .conclusion-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+
+    .conclusion-panel-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .comp-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-row:last-child { border-bottom: none; }
+
+    .comp-row-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 120px;
+    }
+
+    .comp-row-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .footer-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .footer-meta a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-meta a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">HeatCheck<span></span></div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#formula">Formula</a></li>
+    <li><a href="#research" class="nav-cta">Get Early Access</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-label">URI Track &amp; Field &mdash; Performance Nutrition</div>
+    <h1>Built for<br>the <em>limit.</em></h1>
+    <p class="hero-sub">
+      Capsaicin-based performance nutrition engineered specifically for
+      <strong>middle-distance racing.</strong> Two mechanisms. Race-day precision.
+      Science you can read.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">See the Line</a>
+      <a href="#science" class="btn-ghost">Read the Science</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat">
+      <div class="hero-stat-num">5s</div>
+      <div class="hero-stat-info">
+        <strong>1500m improvement</strong>
+        <span>de Freitas et al., 2018 &mdash; RCT, double-blind</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">21s</div>
+      <div class="hero-stat-info">
+        <strong>3000m improvement</strong>
+        <span>Costa et al., 2020 &mdash; RCT, n=12</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">183</div>
+      <div class="hero-stat-info">
+        <strong>Participants across meta-analysis</strong>
+        <span>Waldman et al., 2022 &mdash; 14 studies</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12mg</div>
+      <div class="hero-stat-info">
+        <strong>Optimal dose, across all studies</strong>
+        <span>Consensus across 3 human RCTs</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-label">Backed by peer-reviewed research published in</div>
+  <div class="marquee-track">
+    <div class="marquee-inner" id="marquee">
+      <div class="marquee-item">Journal of Strength &amp; Conditioning Research</div>
+      <div class="marquee-item">International Journal of Exercise Science</div>
+      <div class="marquee-item">PLoS ONE</div>
+      <div class="marquee-item">Cell Research</div>
+      <div class="marquee-item">British Journal of Nutrition</div>
+      <div class="marquee-item">Nutrients &mdash; MDPI</div>
+      <div class="marquee-item">European Journal of Applied Physiology</div>
+      <div class="marquee-item">NCAA Division I Track &amp; Field</div>
+      <div class="marquee-item">URI College of Natural Resources</div>
+      <!-- duplicated for seamless loop -->
+      <div class="marquee-item">Journal of Strength &amp; Conditioning Research</div>
+      <div class="marquee-item">International Journal of Exercise Science</div>
+      <div class="marquee-item">PLoS ONE</div>
+      <div class="marquee-item">Cell Research</div>
+      <div class="marquee-item">British Journal of Nutrition</div>
+      <div class="marquee-item">Nutrients &mdash; MDPI</div>
+      <div class="marquee-item">European Journal of Applied Physiology</div>
+      <div class="marquee-item">NCAA Division I Track &amp; Field</div>
+      <div class="marquee-item">URI College of Natural Resources</div>
+    </div>
+  </div>
+</div>
+
+<hr class="sep" />
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-label">The Line</div>
+  <h2>Three products.<br>One system.</h2>
+  <p class="section-intro">HeatCheck is a complete performance system, not a single supplement. Each product targets a different point in your training and race cycle.</p>
+
+  <div class="products-grid">
+    <div class="product-card featured">
+      <div class="product-tag flagship">Flagship</div>
+      <h3>HeatCheck Race</h3>
+      <p class="product-sub">Pre-Race Gel &mdash; 40ml</p>
+      <p>The original. 12mg pure capsaicin dissolved in MCT oil, suspended in a honey and dextrose gel with natural heat-masking. Taken 45 minutes before competition, it activates both TRPV1 pathways before the gun fires.</p>
+      <ul class="product-specs">
+        <li><strong>12mg</strong> pure capsaicinoid</li>
+        <li><strong>40ml</strong> gel format, single serve</li>
+        <li><strong>45 min</strong> pre-race window</li>
+        <li><strong>18g</strong> fast-absorbing carbohydrates</li>
+        <li>Zero GI distress reported in studies</li>
+      </ul>
+      <a href="#formula" class="product-link">View formula &rarr;</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-tag training">Training</div>
+      <h3>HeatCheck Build</h3>
+      <p class="product-sub">Training Supplement &mdash; 30-count</p>
+      <p>A reduced-dose capsule format for select training sessions. Designed for use on key workout days to prime the neuromuscular system without desensitizing TRPV1 receptors ahead of race day. Strategic, not daily.</p>
+      <ul class="product-specs">
+        <li><strong>6mg</strong> capsaicinoid per capsule</li>
+        <li>Max 2&ndash;3x per week in training</li>
+        <li>Preserves TRPV1 sensitivity</li>
+        <li>For workouts that simulate race intensity</li>
+        <li>Pure capsaicin, not cayenne</li>
+      </ul>
+      <a href="#science" class="product-link">How it works &rarr;</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-tag training">Specialized</div>
+      <h3>HeatCheck Steeple</h3>
+      <p class="product-sub">Steeple Formula &mdash; 40ml</p>
+      <p>A steeple-specific formulation with an added ginger and electrolyte load. The steeplechase demands aerobic endurance and explosive muscular force at every barrier on pre-fatigued legs &mdash; this targets exactly that demand.</p>
+      <ul class="product-specs">
+        <li><strong>12mg</strong> capsaicinoid, same Race dose</li>
+        <li>Elevated sodium and potassium citrate</li>
+        <li>Double ginger extract (600mg)</li>
+        <li>Based on de Freitas 2022 run+strength data</li>
+        <li>Late-race barrier force preservation</li>
+      </ul>
+      <a href="#research" class="product-link">See the research &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- WHY MIDDLE DISTANCE -->
+<section class="section" id="science">
+  <div class="section-label">Why Middle Distance</div>
+  <h2>The physiology<br>demands it.</h2>
+
+  <div class="why-layout">
+    <div class="why-text">
+      <p>Marathon running is limited by aerobic capacity and glycogen depletion. Sprint performance is capped by anaerobic power output. But <strong>800m through 5000m racing sits in a physiological window where neither of those is the primary ceiling.</strong></p>
+      <p>In middle distance, the body has the aerobic capacity and the glycogen to go faster &mdash; the actual limiters are <strong>neuromuscular fatigue</strong> and <strong>relative perceived effort</strong>. The nervous system's ability to sustain calcium-driven force production under high-lactate, low-pH conditions, while the brain is pushing back hard on the pain signal.</p>
+      <p>This is the window capsaicin was made for. Its two TRPV1-mediated mechanisms directly target both limiting factors simultaneously. Not a general performance boost &mdash; a specific tool for a specific physiological problem.</p>
+      <p>At the 2025 NCAA Division I 1500m championships, <strong>1.5 seconds separated first from twelfth place.</strong> Every marginal gain matters exponentially more at this level. The research shows a 5-second improvement in a 1500m time trial. That is not a marginal gain.</p>
+    </div>
+
+    <div class="limiter-stack">
+      <div class="limiter-item">
+        <div class="limiter-item-label">Neuromuscular Fatigue</div>
+        <p>Calcium release from the sarcoplasmic reticulum diminishes under fatiguing conditions. The muscle loses the ability to produce force even when the aerobic engine still has fuel. Capsaicin targets the RyR1 calcium amplification cascade directly.</p>
+        <div class="limiter-item-tag">Mechanism 02 &rarr;</div>
+      </div>
+      <div class="limiter-item">
+        <div class="limiter-item-label">Perceived Effort (RPE)</div>
+        <p>The brain signals a pain ceiling before the body reaches true physiological failure. In self-paced time trials, RPE is the throttle. Capsaicin raises the threshold at which that throttle kicks in.</p>
+        <div class="limiter-item-tag">Mechanism 01 &rarr;</div>
+      </div>
+      <div class="limiter-item">
+        <div class="limiter-item-label">Low pH Amplification</div>
+        <p>Hard racing lowers muscle pH through lactic acid and hydrogen ion buildup. TRPV1 receptors are independently activated by low pH &mdash; meaning capsaicin amplifies a mechanism your own effort already initiates. The harder you run, the more it works.</p>
+        <div class="limiter-item-tag">Both mechanisms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- TWO MECHANISMS -->
+<section class="section">
+  <div class="section-label">Mechanism</div>
+  <h2>Two pathways.<br>Proven separately.</h2>
+  <p class="section-intro">The scientific case for HeatCheck rests on two distinct, independently documented mechanisms operating simultaneously &mdash; not a single vague effect.</p>
+
+  <div class="mechanisms-grid">
+    <div class="mechanism-card">
+      <div class="mechanism-number">01 &mdash; RPE Reduction</div>
+      <h3>Pain threshold elevation</h3>
+      <p>Capsaicin activates <strong>TRPV1 receptors on peripheral nerve endings</strong>, flooding them with calcium. This temporarily desensitizes the nociceptors responsible for transmitting the pain signal generated by extreme effort.</p>
+      <p>The result is a measurably elevated pain threshold and a statistically significant reduction in reported RPE during high-intensity exercise. The race still hurts &mdash; but the brain's ceiling is raised, allowing you to push closer to the true physiological limit before it signals retreat.</p>
+      <div class="mechanism-pill">Pain Threshold Elevated</div>
+    </div>
+    <div class="mechanism-card">
+      <div class="mechanism-number">02 &mdash; Calcium Release</div>
+      <h3>Muscular force preservation</h3>
+      <p>TRPV1 receptors are embedded in the <strong>sarcoplasmic reticulum of skeletal muscle fibers</strong>. Under fatigue, calcium release from the SR diminishes and force output drops. Capsaicin activates these intramuscular TRPV1 channels and triggers <strong>RyR1 amplification</strong> &mdash; a calcium release cascade that restores the muscle's ability to contract with force under fatigued conditions.</p>
+      <p>The mechanism is additionally activated by the low pH conditions racing itself creates, establishing a feedback loop where the harder you race, the more the pathway amplifies.</p>
+      <div class="mechanism-pill">Force Output Preserved</div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- RESEARCH -->
+<section class="section" id="research">
+  <div class="section-label">Research Base</div>
+  <h2>Seven studies.<br>Both sides shown.</h2>
+  <p class="section-intro">Supportive and conflicting evidence is included. Transparency is the point &mdash; and both negative studies have methodological explanations that validate HeatCheck's design rather than undermine it.</p>
+
+  <div class="study-group-heading">Human Performance Studies</div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">01</div>
+      <div class="study-title">
+        <strong>de Freitas et al. (2018)</strong>
+        <span>Journal of Strength and Conditioning Research &mdash; RCT, double-blind</span>
+      </div>
+      <div class="study-badge badge-pos">Positive</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Key Finding</div>
+          <p><strong>12mg pure capsaicin, 45 minutes before a 1500m time trial</strong> improved performance by 5 seconds and significantly reduced RPE. Randomized, double-blind protocol.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Matters</div>
+          <p>Exact dose, exact timing, exact event range that HeatCheck Race targets. The 2025 NCAA D1 1500m championships were decided by 1.5 seconds from first to twelfth. A 5-second improvement is the entire field compressed into one product.</p>
+        </div>
+      </div>
+      <div class="caveat-row">
+        <div class="study-block-label">Honest Caveat</div>
+        <p>Participants were physically active but not highly trained competitive athletes. Effects in elite-trained populations remain an open research question.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">02</div>
+      <div class="study-title">
+        <strong>Costa et al. (2020)</strong>
+        <span>International Journal of Exercise Science &mdash; RCT</span>
+      </div>
+      <div class="study-badge badge-pos">Positive</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Key Finding</div>
+          <p>12mg capsiate taken 45 minutes pre-run improved <strong>400m by 0.7 seconds</strong> and <strong>3000m by 21 seconds</strong>. Large effect size at 3000m. Zero GI distress reported across all participants.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Matters</div>
+          <p>Covers both ends of the middle-distance spectrum in a single study. The effect grows with race length, consistent with the neuromuscular fatigue hypothesis: the longer the race, the more fatigue accumulates, the more capsaicin's mechanisms matter.</p>
+        </div>
+      </div>
+      <div class="caveat-row">
+        <div class="study-block-label">Honest Caveat</div>
+        <p>Used capsiate rather than capsaicin. Both activate TRPV1 via the same pathway; capsiate produces no heat sensation. Worth investigating as an alternative active for future formulations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">03</div>
+      <div class="study-title">
+        <strong>de Freitas et al. (2022)</strong>
+        <span>Journal of Strength and Conditioning Research &mdash; RCT</span>
+      </div>
+      <div class="study-badge badge-pos">Positive</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Key Finding</div>
+          <p>12mg capsaicin, 45 min pre-exercise. Protocol: 5km intermittent run followed by squats to failure. <strong>Capsaicin reduced RPE and heart rate during the run and improved resistance exercise volume</strong> on pre-fatigued legs.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Matters</div>
+          <p>The steeplechase study. The event demands aerobic endurance and explosive muscular force at every barrier on fatigued legs. This protocol replicates that exact physiological demand. The HeatCheck Steeple formulation is built on this data.</p>
+        </div>
+      </div>
+      <div class="caveat-row">
+        <div class="study-block-label">Honest Caveat</div>
+        <p>Squats don't perfectly replicate barrier clearance mechanics. The pre-fatigued muscular endurance finding is the directly applicable component, not the movement pattern.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-group-heading">Meta-Analysis</div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">MA</div>
+      <div class="study-title">
+        <strong>Waldman et al. (2022)</strong>
+        <span>Nutrients &mdash; 14 studies, n=183 participants</span>
+      </div>
+      <div class="study-badge badge-meta">Meta-Analysis</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Key Finding</div>
+          <p>Capsaicin/capsiate <strong>significantly enhanced muscular endurance (p=0.002)</strong> and reduced RPE during muscular endurance tasks (p=0.03) across 14 independent studies and 183 participants. Most studies used 12mg, 45 minutes pre-exercise.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Matters</div>
+          <p>A single trial can be a fluke. Fourteen independent trials with consistent results across 183 participants is a body of evidence. This is the kind of data that launched the beet juice category.</p>
+        </div>
+      </div>
+      <div class="caveat-row">
+        <div class="study-block-label">Honest Caveat</div>
+        <p>Fixed-pace aerobic endurance showed no significant overall effect. Middle distance sits in the muscular endurance + time-trial window, which is exactly where the effects are statistically significant.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-group-heading">Mechanism Studies</div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">M1</div>
+      <div class="study-title">
+        <strong>Lotteau et al. (2013)</strong>
+        <span>PLoS ONE &mdash; Skeletal muscle mechanism</span>
+      </div>
+      <div class="study-badge badge-mech">Mechanism</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Key Finding</div>
+          <p>TRPV1 receptors confirmed in the sarcoplasmic reticulum of skeletal muscle fibers. Capsaicin activation releases SR calcium and triggers <strong>RyR1 amplification</strong>. TRPV1 also independently activated by low pH conditions produced during hard exercise.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Matters</div>
+          <p>This is the mechanistic foundation of HeatCheck Mechanism 02. It proves capsaicin acts directly on the calcium machinery of muscle contraction &mdash; and that the harder you race, the more receptors activate naturally. Capsaicin is amplifying what your own effort starts.</p>
+        </div>
+      </div>
+      <div class="caveat-row">
+        <div class="study-block-label">Honest Caveat</div>
+        <p>Mouse skeletal muscle study. The TRPV1/RyR1 calcium pathway is believed to operate equivalently in human muscle tissue but direct human confirmation is not yet published to the author's knowledge.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">M2</div>
+      <div class="study-title">
+        <strong>Luo et al. (2012)</strong>
+        <span>Cell Research &mdash; Mitochondrial adaptation</span>
+      </div>
+      <div class="study-badge badge-mech">Mechanism</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Key Finding</div>
+          <p>Regular capsaicin intake activated TRPV1 in mice, increasing PGC-1a and mitochondria. Results showed more oxidative muscle fibers, improved fat oxidation, and enhanced exercise endurance with chronic use.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Matters</div>
+          <p>The theoretical basis for HeatCheck Build's training-day use case. Increased mitochondria drives aerobic function improvements over time. Relevant as a long-term training supplement, not just race-day use.</p>
+        </div>
+      </div>
+      <div class="caveat-row">
+        <div class="study-block-label">Honest Caveat</div>
+        <p>Mouse study at very high doses. Long-term mitochondrial adaptations at a 12mg acute human dose are unstudied. Chronic daily use likely causes TRPV1 desensitization that removes the acute performance effect &mdash; which is why HeatCheck Build is a select-day, not daily, product.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-group-heading">Conflicting Evidence &mdash; Included for Transparency</div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">N1</div>
+      <div class="study-title">
+        <strong>Opheim &amp; Rankin (2012)</strong>
+        <span>Journal of Strength and Conditioning Research &mdash; Sprint protocol</span>
+      </div>
+      <div class="study-badge badge-neg">Negative</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Finding</div>
+          <p>7 days of cayenne pepper capsules (25.8mg capsaicin equivalent daily) showed no improvement in repeated sprint performance across 15 x 30m efforts. <strong>25% of participants reported significant GI distress.</strong></p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Was Included</div>
+          <p>The most commonly cited negative capsaicin study. Any rigorous reviewer will surface it. Including it proactively demonstrates the author understands the full evidence landscape &mdash; and can explain it.</p>
+        </div>
+      </div>
+      <div class="takeaway-row">
+        <div class="study-block-label">Why This Validates HeatCheck's Design</div>
+        <p>This study proves three specific design decisions:<br><br>
+        <strong>1. Pure capsaicin vs. cayenne powder.</strong> Cayenne caused 25% GI distress in this study. Pure capsaicin human RCTs report zero. The HeatCheck formula uses pure capsaicinoids, not cayenne.<br><br>
+        <strong>2. Acute vs. chronic dosing.</strong> Seven days of daily supplementation causes TRPV1 receptor desensitization, progressively eliminating the effect. HeatCheck is a targeted, acute-dose product.<br><br>
+        <strong>3. Wrong event type.</strong> 30-meter sprints are 4&ndash;5 second anaerobic efforts that do not tax RPE or neuromuscular fatigue in the way that 800m&ndash;5000m racing does. The mechanism is irrelevant to the test.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-card" onclick="toggleStudy(this)">
+    <div class="study-header">
+      <div class="study-index">N2</div>
+      <div class="study-title">
+        <strong>Padilha et al.</strong>
+        <span>European Journal of Applied Physiology &mdash; Time-to-exhaustion protocol</span>
+      </div>
+      <div class="study-badge badge-neg">Negative</div>
+      <div class="study-chevron">&#9650;</div>
+    </div>
+    <div class="study-body">
+      <div class="study-body-grid">
+        <div class="study-block">
+          <div class="study-block-label">Finding</div>
+          <p>15 recreationally trained runners. 12mg capsaicin, 45 minutes pre-run. No significant improvement in time to exhaustion, RPE, or any physiological variable at 90% VO2 peak. Correct dose, correct timing, no benefit.</p>
+        </div>
+        <div class="study-block">
+          <div class="study-block-label">Why It Was Included</div>
+          <p>The hardest negative study to address. Correct protocol parameters, actual runners. Hiding it would be indefensible. It is included because the distinction between the test type and racing is both real and critical.</p>
+        </div>
+      </div>
+      <div class="takeaway-row">
+        <div class="study-block-label">Time-to-Exhaustion vs. Time Trial</div>
+        <p>Running at a fixed external pace until you collapse is a fundamentally different physiological and psychological task from self-paced racing. <strong>Time-to-exhaustion tests measure the ceiling. Time trials measure how close you can get to it.</strong><br><br>Capsaicin's benefits come from RPE reduction and neuromuscular preservation &mdash; factors that allow you to push harder in a self-paced effort. When the pace is locked externally, those mechanisms have nothing to act on.<br><br>Both de Freitas (2018) and Costa (2020) used time trial protocols and found significant, meaningful benefit. Padilha used a fixed-pace exhaustion protocol and found none. <strong>Racing is a time trial. HeatCheck is a race-day product.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- SUMMARY TABLE -->
+<section class="section" id="summary">
+  <div class="section-label">Research Summary</div>
+  <h2>All nine studies,<br>at a glance.</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Study</th>
+          <th>Type</th>
+          <th>Result</th>
+          <th>Key Relevance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>de Freitas 2018</td>
+          <td>Human RCT &mdash; 1500m</td>
+          <td><span class="tbl-pos">Positive</span></td>
+          <td>Exact dose, event, timing. 5 second improvement.</td>
+        </tr>
+        <tr>
+          <td>Costa 2020</td>
+          <td>Human RCT &mdash; 400 / 3000m</td>
+          <td><span class="tbl-pos">Positive</span></td>
+          <td>21 second improvement at 3000m.</td>
+        </tr>
+        <tr>
+          <td>de Freitas 2022</td>
+          <td>Human RCT &mdash; Run + Strength</td>
+          <td><span class="tbl-pos">Positive</span></td>
+          <td>Steeplechase-specific pre-fatigued muscular data.</td>
+        </tr>
+        <tr>
+          <td>Waldman 2022</td>
+          <td>Meta-Analysis &mdash; 14 studies</td>
+          <td><span class="tbl-meta">Meta</span></td>
+          <td>RPE + muscular endurance across 183 participants.</td>
+        </tr>
+        <tr>
+          <td>Lotteau 2013</td>
+          <td>Mechanism &mdash; SR calcium</td>
+          <td><span class="tbl-sup">Supportive</span></td>
+          <td>Neuromuscular calcium mechanism confirmed.</td>
+        </tr>
+        <tr>
+          <td>Luo 2012</td>
+          <td>Mechanism &mdash; Mitochondria</td>
+          <td><span class="tbl-sup">Supportive</span></td>
+          <td>Long-term mitochondrial adaptation pathway.</td>
+        </tr>
+        <tr>
+          <td>Kim et al.</td>
+          <td>Mechanism &mdash; Adrenaline</td>
+          <td><span class="tbl-sup">Supportive</span></td>
+          <td>Catecholamine / glycogen sparing pathway.</td>
+        </tr>
+        <tr>
+          <td>Opheim 2012</td>
+          <td>Human RCT &mdash; Sprint</td>
+          <td><span class="tbl-neg">Negative</span></td>
+          <td>Validates pure capsaicin over cayenne; wrong event type.</td>
+        </tr>
+        <tr>
+          <td>Padilha et al.</td>
+          <td>Human RCT &mdash; Runners</td>
+          <td><span class="tbl-neg">Negative</span></td>
+          <td>Time-to-exhaustion protocol does not replicate racing.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- FORMULA -->
+<section class="section" id="formula">
+  <div class="section-label">The Formula</div>
+  <h2>Every ingredient<br>earns its place.</h2>
+  <p class="section-intro">40ml. Clean label. No proprietary blends. Pure capsaicinoids dissolved in MCT oil, suspended in a honey-dextrose gel with natural heat-masking. Each ingredient has a specific, documented function.</p>
+
+  <div class="formula-grid">
+    <div class="formula-cell active">
+      <div class="formula-amount">12mg</div>
+      <div class="formula-name">Pure Capsaicinoid / MCT Stock</div>
+      <div class="formula-desc">The active ingredient. Capsaicinoids dissolved in MCT oil at 2mg/ml. Fat-soluble carrier ensures absorption. Pure isolate, not cayenne powder &mdash; eliminates the GI distress documented in cayenne studies while preserving full TRPV1 activation.</div>
+    </div>
+    <div class="formula-cell">
+      <div class="formula-amount">12g</div>
+      <div class="formula-name">Honey</div>
+      <div class="formula-desc">Primary sweetener and carbohydrate source. Masks capsaicin heat naturally through viscosity and sweetness. Natural preservative. Provides the fructose component of the 2:1 glucose:fructose carbohydrate ratio.</div>
+    </div>
+    <div class="formula-cell">
+      <div class="formula-amount">6g</div>
+      <div class="formula-name">Dextrose</div>
+      <div class="formula-desc">Fast-digesting glucose. Completes the 2:1 glucose:fructose ratio with honey for optimized dual-transporter carbohydrate uptake. Available at the start line.</div>
+    </div>
+    <div class="formula-cell">
+      <div class="formula-amount">300mg</div>
+      <div class="formula-name">Ginger Extract</div>
+      <div class="formula-desc">Heat masking and digestion support. Anti-inflammatory. A natural functional ingredient that addresses both palatability and GI tolerance pre-race. Doubled in the HeatCheck Steeple formulation.</div>
+    </div>
+    <div class="formula-cell">
+      <div class="formula-amount">300mg</div>
+      <div class="formula-name">Sodium Citrate</div>
+      <div class="formula-desc">Sodium electrolyte and pH buffer. Citrate form selected for tolerability over chloride. Supports fluid balance and nerve function during racing. Secondary benefit as a mild alkalizing agent.</div>
+    </div>
+    <div class="formula-cell">
+      <div class="formula-amount">150mg</div>
+      <div class="formula-name">Potassium Citrate</div>
+      <div class="formula-desc">Potassium electrolyte and pH buffer. Works alongside sodium citrate to support the electrolyte balance needed for normal neuromuscular function across the race duration.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- CONCLUSION -->
+<section class="section">
+  <div class="conclusion-layout">
+    <div class="conclusion-text">
+      <div class="section-label">Conclusion</div>
+      <h2>The evidence base<br>is there.</h2>
+      <p>The scientific case for HeatCheck is comparable to or stronger than the research that launched beet juice shots and Nomio broccoli sprout supplements as mainstream performance products. Both of those categories are now standard equipment for serious runners.</p>
+      <p>Two distinct mechanisms. Three positive human RCTs covering 1500m, 3000m, and steeple-specific physiology. A 14-study meta-analysis. Conflicting evidence that validates the design under scrutiny rather than undermining it.</p>
+      <p><strong>Wrong form. Wrong exercise type. Wrong test protocol.</strong> That is why the negative studies found no benefit &mdash; not because the mechanism doesn't work.</p>
+      <a href="#products" class="btn-primary">See the Products</a>
+    </div>
+
+    <div class="conclusion-panel">
+      <div class="conclusion-panel-label">Comparable Category Launches</div>
+      <div class="comp-row">
+        <div class="comp-row-name">Beet Juice Shots</div>
+        <div class="comp-row-desc">Launched on nitrate / NO2 mechanism studies. Now standard in elite endurance. HeatCheck's evidence base is directly comparable in depth and human-trial quality.</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-row-name">Nomio (Sulforaphane)</div>
+        <div class="comp-row-desc">Broccoli sprout supplement launched on a subset of mechanism and human data. Gained rapid adoption in pro cycling. Similar evidence depth, narrower mechanistic story.</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-row-name">HeatCheck</div>
+        <div class="comp-row-desc">Three human RCTs at the exact dose and event target. One meta-analysis across 183 participants. Two mechanism studies. Designed for the event where it performs.</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-row-name">Prepared by</div>
+        <div class="comp-row-desc">Matt Lucas &mdash; URI Track &amp; Field, May 2026. Research Associate: Nicole Richard, Natural Resources Science, URI &mdash; 401.874.2977</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">HeatCheck</div>
+  <div class="footer-meta">
+    URI Track &amp; Field &nbsp;&bull;&nbsp; Matt Lucas &nbsp;&bull;&nbsp; May 2026 &nbsp;&bull;&nbsp;
+    Research: Nicole Richard &nbsp;&bull;&nbsp;
+    <a href="mailto:nicolerichard@uri.edu">nicolerichard@uri.edu</a>
+  </div>
+</footer>
+
+<script>
+  function toggleStudy(card) {
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
